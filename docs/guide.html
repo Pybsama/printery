@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Printery guide: print photos from a Mac on an Epson printer</title>
+<meta name="description" content="Set up an Epson L8050 on a Mac, print photos borderless or at an exact size, match the colours to your screen, and make CD/DVD labels.">
+<meta name="author" content="Deepankar Kotnala">
+<link rel="canonical" href="https://deepankarkotnala.github.io/printery/guide.html">
+<link rel="icon" href="images/icon.png">
+<meta property="og:type" content="article"><meta property="og:title" content="Printery guide: print photos from a Mac on an Epson printer"><meta property="og:description" content="Set up an Epson L8050 on a Mac, print photos borderless or at an exact size, match the colours to your screen, and make CD/DVD labels."><meta property="og:url" content="https://deepankarkotnala.github.io/printery/guide.html"><meta property="og:image" content="https://deepankarkotnala.github.io/printery/images/social.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Printery guide: print photos from a Mac on an Epson printer", "description": "Set up an Epson L8050 on a Mac, print photos borderless or at an exact size, match the colours to your screen, and make CD/DVD labels.", "url": "https://deepankarkotnala.github.io/printery/guide.html", "image": "https://deepankarkotnala.github.io/printery/images/social.jpg", "author": {"@type": "Person", "name": "Deepankar Kotnala", "url": "https://github.com/deepankarkotnala"}}</script>
+<style>
+:root{color-scheme:dark;--a:#6eaaff;--bg:#141416;--panel:#1d1d20;--line:#2e2e33;--dim:#a9a9b2}
+*{box-sizing:border-box;margin:0}
+body{font:17px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;background:var(--bg);color:#f3f3f5}
+a{color:var(--a)}
+main,footer{max-width:1080px;margin:auto;padding:0 16px}
+header{text-align:center;padding:64px 0 36px}
+header img{width:96px;height:96px}
+h1{font-size:clamp(2rem,5.4vw,3.4rem);line-height:1.12;letter-spacing:-.02em;margin:18px auto 14px;max-width:18em;text-wrap:balance}
+header p{color:var(--dim);max-width:38em;margin:0 auto 26px}
+.b{display:inline-block;padding:13px 26px;border-radius:10px;background:var(--a);color:#101012;font-weight:650;text-decoration:none;margin:4px}
+.b.s{background:none;color:#f3f3f5;border:1px solid var(--line)}
+.b:focus-visible,summary:focus-visible{outline:2px solid #fff;outline-offset:3px}
+small{display:block;color:var(--dim);margin-top:14px}
+.shot{display:block;width:100%;height:auto;border-radius:12px;border:1px solid var(--line)}
+h2{font-size:1.7rem;margin:72px 0 20px;letter-spacing:-.01em}
+ul.f{list-style:none;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:26px 32px}
+ul.f h3{font-size:1.05rem;margin-bottom:4px}
+ul.f p,details p{color:var(--dim)}
+ol{padding-left:1.3em} ol li{margin:8px 0}
+details{border-top:1px solid var(--line);padding:14px 0} summary{cursor:pointer;font-weight:600} details p{margin-top:8px}
+.pair{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,400px),1fr));gap:16px;margin-top:16px}
+.by{margin-top:72px;padding:28px;background:var(--panel);border-radius:14px}
+footer{color:var(--dim);font-size:.87rem;padding-top:48px;padding-bottom:56px}
+article h1{font-size:2.3rem;max-width:none;margin:40px 0 10px}article h3{margin:34px 0 8px}article p,article ul,article ol,article pre,article table{margin:12px 0}article li{margin:7px 0}article ul{padding-left:1.3em}article code{background:var(--panel);padding:2px 6px;border-radius:5px;font-size:.9em}article pre{background:var(--panel);padding:14px;border-radius:10px;overflow-x:auto}article pre code{padding:0}article table{border-collapse:collapse;display:block;overflow-x:auto}article td,article th{border:1px solid var(--line);padding:7px 11px;text-align:left}article{max-width:760px;margin:auto}nav{padding-top:22px}</style>
+</head>
+<body>
+<main>
+<nav><a href="./">Printery</a> · <a href="https://github.com/deepankarkotnala/printery/releases/latest">Download</a> · <a href="https://github.com/deepankarkotnala/printery">GitHub</a></nav>
+<article><h1 id="printery-the-guide">Printery: the guide</h1>
+<p>How to set up the printer, print, and match the colours.</p>
+<h2 id="set-up-the-printer-once">Set up the printer once</h2>
+<ol>
+<li>Install Epson's macOS driver for the L8050 from Epson's support site.</li>
+<li>In <strong>System Settings → Printers &amp; Scanners</strong>, add the printer and choose <strong>"EPSON L8050 Series"</strong> as the driver. The L8050 has no AirPrint, so this driver is the only way to print on it. With printers that do have AirPrint, prefer the maker's driver too: AirPrint can't use a CD/DVD tray.</li>
+</ol>
+<h3 id="macos-28-and-later">macOS 28 and later</h3>
+<p>Printery is <code>arm64</code> only and relies on nothing but frameworks and command-line tools that come with macOS. Two things outside Printery matter as well:</p>
+<ul>
+<li>
+<p><strong>Rosetta goes away in macOS 28</strong>, except for some old games. The Epson driver runs inside the macOS print system, so it has to be native too. The L8050 driver is: in December 2026, all 136 of its programs and libraries included <code>arm64</code>. To check yours:</p>
+<pre><code>find /Library/Printers/EPSON -type f -perm +111 -exec lipo -archs {} \; 2&gt;/dev/null | sort | uniq -c
+</code></pre>
+</li>
+<li>
+<p><strong>Classic printer drivers are on their way out.</strong> Apple's documentation says CUPS drivers "will no longer be supported in a future feature release", without saying which. The L8050 depends on its driver, because <a href="https://www.epson.co.kr/L8050">Epson lists AirPrint as not supported</a> for it. So before you install a new version of macOS, check that Epson's driver works with it. Printers that do have AirPrint can be added again that way: Printery then uses the paper types and qualities AirPrint offers, without the CD/DVD tray and the maker's colours.</p>
+</li>
+</ul>
+<p>macOS 28 isn't out yet, so none of this could be tried on it. The AirPrint route was tested on macOS 27 with Apple's own converter and an imitation printer.</p>
+<h2 id="using-it">Using it</h2>
+<ul>
+<li><strong>Add photos:</strong> use ⌘O, drag them in from Finder, or drop a whole folder. To use pictures from the Photos app, export or drag them to a folder first. macOS develops RAW files with its standard settings; if a folder has a photo both as RAW and as JPEG, only the JPEG is added.</li>
+<li><strong>From another app:</strong> photos that another app opens with Printery are added to the library, also while Printery is already open. <a href="https://github.com/deepankarkotnala/photery">Photery</a> 1.1 and later can send finished photos over this way.</li>
+<li><strong>Missing photos:</strong> if a photo was moved or renamed, or its disk isn't connected, it keeps its place and its edits and is marked <strong>Missing</strong>. It comes back by itself when the disk does. Otherwise select it and click <strong>Find photo…</strong>; others from the same folder are found along with it.</li>
+<li><strong>Photos mode:</strong> choose a layout and paper size, then click a photo to change its copies, crop or colour. Set copies to 0 to keep a photo in the library without printing it.</li>
+<li><strong>Free layout:</strong> drag photos to move them, their corners to resize and the round handle to turn. For exact numbers, use <strong>Size &amp; position</strong> on the right. Without <strong>Keep proportions</strong>, width and height are independent and the photo is cropped to fit.<ul>
+<li>Edges snap to the margins, the page's centre and other photos. Hold ⌘ to prevent that.</li>
+<li>Hold ⌥ and drag to move a photo inside its frame; ⌥ and scroll zooms it.</li>
+<li>Arrow keys move by 1 mm, with ⇧ by 10 mm. Delete takes a print off the sheet.</li>
+<li><strong>Tidy up</strong> puts all prints side by side at the size they have.</li>
+<li>If a print reaches past the dashed line, the whole job prints borderless.</li>
+</ul>
+</li>
+<li><strong>Editing:</strong> double-click a photo, or select it and click <strong>Edit</strong>. Every slider has a number you can type, and a double-click resets it. <strong>Before</strong>, or holding \, shows the photo without edits. <strong>Copy to all photos</strong> copies everything except spots.<ul>
+<li>Zoom with a pinch, ⌘ and scroll, or a double-click; Z switches between the whole photo and 100%.</li>
+<li><strong>Remove spots:</strong> click a spot or paint over a scratch. If the cover doesn't fit, drag its dashed outline somewhere else. [ and ] change the brush size.</li>
+<li>The squares in the corners of the histogram mark areas without any detail: blue for solid black, red for bare white.</li>
+</ul>
+</li>
+<li><strong>Colours that match the screen:</strong> see below.</li>
+<li><strong>CD / DVD mode:</strong> click a photo in the library to put it on the disc, then add text. The coloured ring is the printable area. Measure your discs; most are 116 / 43 mm.</li>
+<li><strong>Paper type</strong> is remembered for each paper size. A size you haven't used yet takes over the type you're using.</li>
+<li><strong>Print</strong> (⌘P) first shows the paper, the settings and the number of sheets, and warns about blurred or missing photos and a printer that's off. Nothing is sent until you confirm.</li>
+<li>The dot at the top is green while the printer answers. During a print it says what it's waiting for, and <strong>Cancel print</strong> stops it.</li>
+<li><strong>System Dialog…</strong> (⇧⌘P) opens the standard macOS print panel with the Epson driver's own settings. Use it if a setting doesn't seem to take effect with <strong>Print</strong>.</li>
+<li><strong>All driver settings → Printer diagnostics…</strong> shows what the driver reports. Copy it if something doesn't match your printer.</li>
+</ul>
+<h2 id="making-prints-look-like-the-screen">Making prints look like the screen</h2>
+<ol>
+<li>Under <strong>Printer</strong>, keep <strong>Colours</strong> on <strong>Match screen</strong>. Printery then converts the colours with Epson's profile for the paper type and turns the driver's own colour adjustment off. <strong>Epson look</strong> leaves the colours to the printer instead, as Epson Photo+ does.</li>
+<li>Click <strong>Match screen to paper…</strong> and follow the steps once. Screen brightness never changes the print, only how it compares: next to a screen that is brighter than paper, every print looks dark.</li>
+<li>Turn on <strong>Print preview</strong> to see what ink on that paper can show. Very vivid colours get calmer.</li>
+</ol>
+<p>If you'd rather keep a bright screen, raise <strong>Print brightness</strong>. It lightens the print only.</p>
+<p>Epson supplies one measured profile for all its glossy papers and one for matte ones. Other makers' papers come close but not exact; the paper type closest to yours is the best choice. Plain paper has no profile, so the printer always converts its colours itself. The system print dialog does that too.</p></article>
+</main>
+<footer>© 2026 Deepankar Kotnala and contributors. Printery contains no Epson code and is not affiliated with or endorsed by Epson.</footer>
+</body>
+</html>
