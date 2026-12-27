@@ -14,7 +14,8 @@ use printery_core::{layout, paper, render};
 use serde::Serialize;
 use std::collections::BTreeMap;
 use std::path::{Path, PathBuf};
-use tauri::{AppHandle, Manager, State};
+use std::sync::Mutex;
+use tauri::{AppHandle, Emitter, Manager, State};
 use tauri_plugin_dialog::DialogExt;
 
 type Res<T> = Result<T, String>;
@@ -60,6 +61,15 @@ async fn diagnostics(printer: String) -> Res<String> {
 async fn pick_photos(app: AppHandle) -> Res<Vec<String>> {
     let picked = app.dialog().file().set_title("Add Photos").add_filter("Images", &imaging::extensions()).blocking_pick_files();
     Ok(paths(picked.unwrap_or_default()))
+}
+
+/// Photos that another app opened in Printery, such as Photery, until the window takes them.
+#[derive(Default)]
+struct HandedOver(Mutex<Vec<String>>);
+
+#[tauri::command(rename_all = "snake_case")]
+async fn take_handed_over(state: State<'_, HandedOver>) -> Res<Vec<String>> {
+    Ok(std::mem::take(&mut *state.0.lock().map_err(|e| e.to_string())?))
 }
 
 /// Asks for the new place of a photo that isn't where it was.
@@ -266,6 +276,7 @@ fn main() {
     tauri::Builder::default()
         .plugin(tauri_plugin_dialog::init())
         .manage(Session::default())
+        .manage(HandedOver::default())
         .invoke_handler(tauri::generate_handler![
             list_printers,
             printer_on,
@@ -274,6 +285,7 @@ fn main() {
             plan_options,
             diagnostics,
             pick_photos,
+            take_handed_over,
             find_photo,
             load_photos,
             arrange,
@@ -295,6 +307,17 @@ fn main() {
             load_prefs,
             save_prefs,
         ])
-        .run(tauri::generate_context!())
-        .expect("error while running Printery");
+        .build(tauri::generate_context!())
+        .expect("error while starting Printery")
+        .run(|_app, _event| {
+            // Also when Printery was started for them: then the window isn't there yet, and asks for them itself.
+            #[cfg(target_os = "macos")]
+            if let tauri::RunEvent::Opened { urls } = _event {
+                let files = urls.iter().filter_map(|u| u.to_file_path().ok()).map(|p| p.to_string_lossy().into_owned());
+                if let Ok(mut waiting) = _app.state::<HandedOver>().0.lock() {
+                    waiting.extend(files);
+                }
+                let _ = _app.emit("handed-over", ());
+            }
+        });
 }

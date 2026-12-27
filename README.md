@@ -42,6 +42,7 @@ I print my photos on an Epson L8050. Epson Photo+, the app meant for it, gave me
 | **Printer** | Every driver setting under its readable name; shows whether the printer is on, follows each print, can cancel it |
 | **Quality** | 720 dpi for photo papers, wide-gamut colour kept from iPhone and Adobe RGB photos, no lossy compression |
 | **Files** | JPEG, PNG, HEIC, TIFF, WebP, BMP, GIF, and RAW from the cameras macOS knows |
+| **From Photery** | Takes finished photos straight from [Photery](https://github.com/deepankarkotnala/photery), the photo editor |
 | **Other** | Undo and redo, "Save as PDF…", remembers your last session, light and dark mode |
 
 | Photo editor | CD/DVD labels |
@@ -77,7 +78,7 @@ A Rust engine with a small [Tauri](https://tauri.app) shell and a plain JavaScri
 
 ## See also
 
-**[Gulal](https://github.com/deepankarkotnala/gulal)**, the sister project: a free, open-source alternative to Lightroom for Mac, for the heavier photo editing.
+**[Photery](https://github.com/deepankarkotnala/photery)**, the sister project: a free, open-source alternative to Lightroom for Mac, for the heavier photo editing.
 
 ## Licence
 

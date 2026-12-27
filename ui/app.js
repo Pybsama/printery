@@ -1463,6 +1463,10 @@ function bindStatic() {
     else if (p.type === 'leave') $('#dropOverlay').hidden = true;
     else if (p.type === 'drop') { $('#dropOverlay').hidden = true; addPaths(p.paths); }
   });
+  // Photos that another app opens in Printery, such as Photery.
+  const takeHandedOver = async () => addPaths(await invoke('take_handed_over').catch(() => []));
+  window.__TAURI__.event?.listen('handed-over', takeHandedOver);
+  takeHandedOver();
   document.addEventListener('dragover', e => e.preventDefault());
   document.addEventListener('drop', e => e.preventDefault());
 }

@@ -27,7 +27,7 @@ commands = {}
 for name, arguments in re.findall(r"#\[tauri::command\(rename_all = \"snake_case\"\)\]\s*async fn (\w+)\((.*?)\) -> ", rust, re.S):
     typed = dict(a.split(": ", 1) for a in split(arguments))
     commands[name] = {n: t for n, t in typed.items() if not t.startswith(("State<", "AppHandle"))}
-registered = set(re.findall(r"\w+", rust[rust.index("generate_handler![") + 18:rust.index("])\n        .run(")]))
+registered = set(re.findall(r"\w+", rust[rust.index("generate_handler![") + 18:rust.index("])", rust.index("generate_handler!["))]))
 problems = [f"{n} isn't registered" for n in commands.keys() - registered] + [f"{n} is registered but doesn't exist" for n in registered - commands.keys()]
 
 asked = set()

@@ -24,6 +24,7 @@ macOS 28 isn't out yet, so none of this could be tried on it. The AirPrint route
 ## Using it
 
 - **Add photos:** use ⌘O, drag them in from Finder, or drop a whole folder. To use pictures from the Photos app, export or drag them to a folder first. macOS develops RAW files with its standard settings; if a folder has a photo both as RAW and as JPEG, only the JPEG is added.
+- **From another app:** photos that another app opens with Printery are added to the library, also while Printery is already open. [Photery](https://github.com/deepankarkotnala/photery) 1.1 and later can send finished photos over this way.
 - **Missing photos:** if a photo was moved or renamed, or its disk isn't connected, it keeps its place and its edits and is marked **Missing**. It comes back by itself when the disk does. Otherwise select it and click **Find photo…**; others from the same folder are found along with it.
 - **Photos mode:** choose a layout and paper size, then click a photo to change its copies, crop or colour. Set copies to 0 to keep a photo in the library without printing it.
 - **Free layout:** drag photos to move them, their corners to resize and the round handle to turn. For exact numbers, use **Size & position** on the right. Without **Keep proportions**, width and height are independent and the photo is cropped to fit.
